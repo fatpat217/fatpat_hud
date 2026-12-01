@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fatpat_hud</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+  <!-- Covers the square corners of the minimap so it looks round (used when Config.UseCircleMask = false) -->
+  <div id="mask"><div id="hole"></div></div>
+  <!-- White outline around the map -->
+  <div id="ring"></div>
+
+  <div id="stats">
+    <div class="g" id="health"></div>
+    <div class="g" id="armour"></div>
+    <div class="g" id="food"></div>
+    <div class="g" id="water"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

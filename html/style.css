@@ -1,0 +1,36 @@
+/* ---- Tune these to line the UI up with the in-game minimap (use /hudalign) ---- */
+:root{
+  --map-left: 1.1vw;      /* distance from left of screen to the minimap */
+  --map-bottom: 2.4vh;    /* distance from bottom of screen to the minimap */
+  --map-size: 25vh;       /* minimap width and height */
+  --corner: rgba(0,0,0,.92); /* corner covers: only needed while Config.UseCircleMask = false */
+  --line: rgba(255,255,255,.92);
+  --track: rgba(255,255,255,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;
+  font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;user-select:none}
+#hud{position:absolute;inset:0;transition:opacity .2s}
+#hud.hidden{opacity:0}
+
+#mask{position:absolute;left:var(--map-left);bottom:var(--map-bottom);width:var(--map-size);height:var(--map-size);
+  overflow:hidden;display:none}
+#mask.on{display:block}
+#hole{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 100vmax var(--corner)}
+#hud.align #mask{outline:2px solid red;display:block}
+
+#ring{position:absolute;left:var(--map-left);bottom:var(--map-bottom);width:var(--map-size);height:var(--map-size);
+  border-radius:50%;border:2px solid var(--line);pointer-events:none}
+
+#stats{position:absolute;left:calc(var(--map-left) + var(--map-size) + 1vw);bottom:var(--map-bottom);
+  display:grid;grid-template-columns:repeat(4,4.6vh);gap:.8vh}
+.g{position:relative;width:4.6vh;text-align:center;transition:opacity .3s}
+.g svg.gauge{width:4.6vh;height:4.6vh;display:block;transform:rotate(-90deg)}
+.g .bg{fill:none;stroke:var(--track);stroke-width:2}
+.g .fg{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round;transition:stroke-dashoffset .35s ease}
+.g .ic{position:absolute;left:0;top:0;width:4.6vh;height:4.6vh;display:grid;place-items:center}
+.g .ic svg{width:2vh;height:2vh;fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.g.low .fg,.g.low .ic svg{animation:pulse .8s ease-in-out infinite}
+.g.off{opacity:.35}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.g.low .fg,.g.low .ic svg{animation:none}}
